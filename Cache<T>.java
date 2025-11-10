@@ -12,5 +12,18 @@ public class Cache<T>{
         this.elements = new LinkedList<>();
     }
 
-    
+    //it adds element in cache
+    public void add(T element){
+        if (element == null) {
+            throw new NullPointerException("Element cannot be null");
+        }
+
+        elements.addLast(element);
+
+        //delete the oldesrt element if max size is exceeded
+        if(elements.size() > maxSize){
+            elements.removeFirst();
+        }
+    }
+
 }
