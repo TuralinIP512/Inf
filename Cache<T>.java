@@ -26,4 +26,10 @@ public class Cache<T>{
         }
     }
 
+    public boolean remove(T item){
+        if (item == null) {
+            throw new NullPointerException("Element cannot be null");
+        }
+        return elements.remove(item);
+    }
 }
