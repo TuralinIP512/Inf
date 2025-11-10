@@ -14,7 +14,7 @@ public class Cache<T>{
 
     //it adds element in cache
     public void add(T item){
-        if (element == null) {
+        if (item == null) {
             throw new NullPointerException("Element cannot be null");
         }
 
@@ -52,5 +52,12 @@ public class Cache<T>{
             return null;
         }
         return elements.getLast();
+    }
+
+    public T getItemByIndex(int i){
+        if(i < 0 || i >= elements.size()){
+            return null;
+        }
+        return elements.get(i);
     }
 }
