@@ -12,6 +12,11 @@ public class Cache<T>{
         this.elements = new LinkedList<>();
     }
 
+    //cache size
+    public int size() {
+        return elements.size();
+    }
+
     //it adds element in cache
     public void add(T item){
         if (item == null) {
