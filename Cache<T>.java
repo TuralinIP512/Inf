@@ -13,12 +13,12 @@ public class Cache<T>{
     }
 
     //it adds element in cache
-    public void add(T element){
+    public void add(T item){
         if (element == null) {
             throw new NullPointerException("Element cannot be null");
         }
 
-        elements.addLast(element);
+        elements.addLast(item);
 
         //delete the oldesrt element if max size is exceeded
         if(elements.size() > maxSize){
@@ -31,5 +31,12 @@ public class Cache<T>{
             throw new NullPointerException("Element cannot be null");
         }
         return elements.remove(item);
+    }
+
+    public boolean exists(T item){
+        if (item == null) {
+            throw new NullPointerException("Element cannot be null");
+        }
+        return elements.contains(item);
     }
 }
