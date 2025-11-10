@@ -39,4 +39,11 @@ public class Cache<T>{
         }
         return elements.contains(item);
     }
+
+    public T getFirst(){
+        if(elements.isEmpty()){
+            return null;
+        }
+        return elements.getFirst();
+    }
 }
